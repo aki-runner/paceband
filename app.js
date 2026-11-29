@@ -1,5 +1,5 @@
-import { STR } from './lib/i18n.js?v=1.0.4';
-import { compute, validTime, BAND_CHARS } from './lib/race.js?v=1.0.4';
+import { STR } from './lib/i18n.js?v=1.0.5';
+import { compute, validTime, BAND_CHARS } from './lib/race.js?v=1.0.5';
 
 // ---- AdSense: fill in after the site is ready (leave client empty = no ads). ?ads=demo shows placeholders.
 const ADSENSE = { client: 'ca-pub-2476309358811533', slotBottom: '2053897700', slotWait: '5696408052' };
@@ -128,7 +128,7 @@ function fileName(p, r) {
 $('#make').addEventListener('click', () => {
   if (!current) return;
   const { p, r } = current;
-  worker ??= new Worker('worker.js?v=1.0.4', { type: 'module' });
+  worker ??= new Worker('worker.js?v=1.0.5', { type: 'module' });
   const id = ++jobId;
   $('#d-making').hidden = false; $('#d-done').hidden = true; $('#d-err').hidden = true;
   $('#d-bar').style.width = '5%'; $('#d-msg').textContent = t('loading');

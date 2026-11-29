@@ -20,10 +20,10 @@ python3 -m http.server 8765   # → http://localhost:8765/?ads=demo
 
 ## 更新するとき
 
-`?v=1.0.4` を index.html・app.js・worker.js でまとめて上げる（ブラウザに古い CSS/JS が残らないように）。
+`?v=1.0.5` を index.html・app.js・worker.js でまとめて上げる（ブラウザに古い CSS/JS が残らないように）。
 
 ```
-grep -rl "?v=1.0.4" index.html app.js worker.js | xargs sed -i "" "s/?v=1.0.4/?v=1.0.5/g"
+grep -rl "?v=1.0.5" index.html app.js worker.js | xargs sed -i "" "s/?v=1.0.5/?v=1.0.6/g"
 ```
 
 ## 広告・アクセス解析
