@@ -134,6 +134,7 @@ $('#make').addEventListener('click', () => {
   $('#d-bar').style.width = '5%'; $('#d-msg').textContent = t('loading');
   dlg.showModal();
   showAd('wait');
+  track('make_3mf');
   const { band_color, text_color, ...rest } = p;
   worker.onmessage = ({ data }) => {
     if (data.id !== id) return;
@@ -147,11 +148,13 @@ $('#make').addEventListener('click', () => {
       const a = $('#d-dl'); a.href = lastUrl; a.download = name;
       $('#d-name').textContent = name;
       $('#d-making').hidden = true; $('#d-done').hidden = false;
+      track('3mf_ready');
     }
   };
   worker.postMessage({ id, params: { ...rest, band_color, text_color }, name: `Pace band ${p.header_text}`.trim() });
 });
 $('#d-close').addEventListener('click', () => dlg.close());
+$('#d-dl').addEventListener('click', () => track('download_3mf'));
 
 // ---------------- paper
 function paperStrip(p, r, bg, fg, line, label) {
@@ -177,6 +180,7 @@ function paperStrip(p, r, bg, fg, line, label) {
       </div></div><div class="slbl">${label}</div></div>`;
 }
 $('#print').addEventListener('click', () => {
+  track('print_paper');
   if (!current) return;
   const { p, r } = current;
   const dist = p.distance === 'custom' ? `${p.custom_km} km` : t(p.distance === '10k' ? 'k10' : p.distance);
@@ -199,6 +203,8 @@ $('#print').addEventListener('click', () => {
 });
 
 // ---------------- ads
+// GA4 のイベント（入力内容は送らない）
+const track = (name, params = {}) => { try { window.gtag?.('event', name, params); } catch {} };
 const demoAds = new URLSearchParams(location.search).get('ads') === 'demo';
 let adsLoaded = false;
 const adDone = {};
