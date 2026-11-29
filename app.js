@@ -2,7 +2,7 @@ import { STR } from './lib/i18n.js';
 import { compute, validTime, BAND_CHARS } from './lib/race.js';
 
 // ---- AdSense: fill in after the site is ready (leave client empty = no ads). ?ads=demo shows placeholders.
-const ADSENSE = { client: '', slotBottom: '', slotWait: '' };
+const ADSENSE = { client: 'ca-pub-2476309358811533', slotBottom: '2053897700', slotWait: '5696408052' };
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
