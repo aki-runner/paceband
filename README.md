@@ -20,8 +20,14 @@ python3 -m http.server 8765   # → http://localhost:8765/?ads=demo
 
 ## 更新するとき
 
-`?v=1.0.2` を index.html・app.js・worker.js でまとめて上げる（ブラウザに古い CSS/JS が残らないように）。
+`?v=1.0.3` を index.html・app.js・worker.js でまとめて上げる（ブラウザに古い CSS/JS が残らないように）。
 
 ```
-grep -rl "?v=1.0.2" index.html app.js worker.js | xargs sed -i "" "s/?v=1.0.2/?v=1.0.3/g"
+grep -rl "?v=1.0.3" index.html app.js worker.js | xargs sed -i "" "s/?v=1.0.3/?v=1.0.4/g"
 ```
+
+## 広告・アクセス解析
+
+- AdSense：`ca-pub-2476309358811533`。読み込みタグは index.html / privacy.html の `<head>`、広告枠の番号は app.js の `ADSENSE`
+- GA4：測定 ID `G-NYNHK4NMHD`。タグは index.html / privacy.html の `<head>`
+- イベント：`make_3mf`・`3mf_ready`・`download_3mf`・`print_paper`・`lang_switch`（入力した内容は送らない）

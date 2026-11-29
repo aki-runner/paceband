@@ -1,5 +1,5 @@
-import { STR } from './lib/i18n.js?v=1.0.2';
-import { compute, validTime, BAND_CHARS } from './lib/race.js?v=1.0.2';
+import { STR } from './lib/i18n.js?v=1.0.3';
+import { compute, validTime, BAND_CHARS } from './lib/race.js?v=1.0.3';
 
 // ---- AdSense: fill in after the site is ready (leave client empty = no ads). ?ads=demo shows placeholders.
 const ADSENSE = { client: 'ca-pub-2476309358811533', slotBottom: '2053897700', slotWait: '5696408052' };
@@ -24,7 +24,7 @@ function applyLang() {
   $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   update();
 }
-$$('[data-lang]').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; store.set('pb-lang', lang); applyLang(); }));
+$$('[data-lang]').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; store.set('pb-lang', lang); applyLang(); window.gtag?.('event', 'lang_switch', { language: lang }); }));
 
 // ---------------- state
 const S = { input_by: 'time', distance: 'full', band_color: '#1A1A1A', text_color: '#FFE800' };
@@ -128,7 +128,7 @@ function fileName(p, r) {
 $('#make').addEventListener('click', () => {
   if (!current) return;
   const { p, r } = current;
-  worker ??= new Worker('worker.js?v=1.0.2', { type: 'module' });
+  worker ??= new Worker('worker.js?v=1.0.3', { type: 'module' });
   const id = ++jobId;
   $('#d-making').hidden = false; $('#d-done').hidden = true; $('#d-err').hidden = true;
   $('#d-bar').style.width = '5%'; $('#d-msg').textContent = t('loading');
@@ -213,7 +213,7 @@ function showAd(which) {
   if (demoAds) { el.hidden = false; el.classList.add('demo'); el.querySelector('.adbox').textContent = which === 'wait' ? 'Ad 300×250' : 'Ad'; return; }
   const slot = which === 'wait' ? ADSENSE.slotWait : ADSENSE.slotBottom;
   if (!ADSENSE.client || !slot || adDone[which]) return;
-  if (!adsLoaded) {
+  if (!adsLoaded && !document.querySelector('script[src*="adsbygoogle.js"]')) {
     const s = document.createElement('script');
     s.async = true; s.crossOrigin = 'anonymous';
     s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE.client}`;
