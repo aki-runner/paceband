@@ -219,4 +219,5 @@ function showAd(which) {
 }
 showAd('bottom');
 
+document.getElementById('year').textContent = new Date().getFullYear();
 applyLang();

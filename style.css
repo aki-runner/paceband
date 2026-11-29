@@ -1,13 +1,15 @@
 @font-face{font-family:Manrope;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Manrope;src:url(fonts/manrope-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 :root{
-  --bg:#F5F7FA;--surface:#FFFFFF;--field:#F5F7FA;--line:#DCE3EC;--line2:#C9D3E1;--text:#132033;--sub:#566479;--faint:#6B788C;
-  --acc:#E8691C;--onacc:#FFFFFF;--chip:#E9EEF4;
+  --bg:#f3f6fa;--surface:#fff;--field:#f2f6fb;--line:#dce5ef;--line2:#cbd6e3;--text:#14253c;--sub:#607188;--faint:#6b7a8c;
+  --acc:#E8691C;--onacc:#FFFFFF;--chip:#e9eef4;
+  --header:#10233d;--header-text:#fff;--header-sub:#b9c9da;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#0E1622;--surface:#16202E;--field:#0E1622;--line:#26324A;--line2:#2C3A52;--text:#E8EDF5;--sub:#9AA7BA;--faint:#8592A6;
-  --acc:#FF8A3D;--onacc:#14100A;--chip:#1C2738;color-scheme:dark;
+  --bg:#0f141a;--surface:#18202a;--field:#0f141a;--line:#222c38;--line2:#2e3a48;--text:#ecf1f6;--sub:#c5ced8;--faint:#98a4b1;
+  --acc:#FF8A3D;--onacc:#14100A;--chip:#222c38;color-scheme:dark;
+  --header:#0f141a;--header-text:#ecf1f6;--header-sub:#98a4b1;
 }}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -19,12 +21,6 @@ a{color:var(--sub)}a:hover{color:var(--text)}
 .row{display:flex;align-items:center;gap:12px}
 .grow{flex:1}
 button,input,select{font:inherit;color:inherit}
-.top{border-bottom:1px solid var(--line)}
-.top .row{padding:12px 20px}
-.logo img{display:block;height:65px;width:auto;margin:-10px 0}
-.logo{border-radius:6px}
-.brand{font-weight:800;letter-spacing:.06em;font-size:18px}
-.badge{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--chip);color:var(--sub)}
 .seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
 .seg button{border:0;border-radius:999px;padding:6px 14px;background:transparent;color:var(--sub);font-weight:700;font-size:13px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--acc);color:var(--onacc)}
@@ -86,10 +82,38 @@ details summary{cursor:pointer;color:var(--sub);font-size:14px}
 .adlabel{font-size:11px;color:var(--faint);letter-spacing:.08em;margin-bottom:4px}
 .adbox{min-height:100px}
 .adslot.demo .adbox{border:1px dashed var(--line2);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:13px}
-.foot{border-top:1px solid var(--line);margin-top:40px}
-.fgrid{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;padding:24px 20px;font-size:13px;color:var(--sub)}
+/* ヘッダー・フッター：akirunner のツール共通（COURSE 3D / RUNPACE と同じ形） */
+.top{background:var(--header);color:var(--header-text);min-height:56px;padding:10px max(18px,calc((100vw - 1160px)/2 + 20px));display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media (prefers-color-scheme:dark){.top{border-bottom:1px solid var(--line)}}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.1}
+.brand span{color:var(--acc)}
+.top small{color:var(--header-sub);font-size:12px}
+.head-right{display:flex;align-items:center;gap:12px}
+.top .seg{background:transparent;border-color:rgba(255,255,255,.22)}
+.top .seg button{color:var(--header-sub)}
+.top .seg button[aria-pressed=true]{background:var(--acc);color:var(--onacc)}
+@media (prefers-color-scheme:dark){.top .seg{border-color:var(--line2)}}
+.header-maker{display:flex;align-items:center;justify-content:center;flex-shrink:0;min-height:44px;border-radius:8px}
+.header-maker img{display:block;width:96px;height:auto}
+@media (prefers-color-scheme:dark){.header-maker img{height:40px;width:auto}}
+.foot{padding:30px 16px 40px;margin-top:40px;text-align:center;color:var(--sub);font-size:12px}
+.foot a{color:var(--acc)}
+.maker-credit{max-width:948px;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;gap:24px;padding:28px;border-radius:18px;background:#10233d;color:#fff;text-align:left}
+@media (prefers-color-scheme:dark){.maker-credit{background:var(--surface);border:1px solid var(--line)}}
+.maker-avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #ffffff33;flex-shrink:0}
+.maker-symbol{width:150px;height:78px;object-fit:contain;display:block;margin-bottom:12px}
+.maker-credit h2{font-size:20px;margin:0 0 6px;color:#fff}
+@media (prefers-color-scheme:dark){.maker-credit h2{color:var(--text)}}
+.maker-credit p{font-size:13px;color:#c5d3e3;margin:0;line-height:1.6}
+@media (prefers-color-scheme:dark){.maker-credit p{color:var(--sub)}}
+.maker-home{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#ffdb55!important;font-size:13px;font-weight:700;text-decoration:none}
+@media (prefers-color-scheme:dark){.maker-home{color:var(--acc)!important}}
+.maker-home:hover{text-decoration:underline}
+.source{margin:0 0 8px}
+.site-links{margin-top:12px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+@media (max-width:700px){.maker-credit{flex-direction:column;text-align:center;padding:22px}.maker-symbol{margin:0 auto 10px}}
 /* akirunnerのほかのツール（RUNPACE の footer-tools と同じ形） */
-.footer-tools{max-width:520px;margin:0 auto;padding:14px 20px 32px;border-top:1px solid var(--line);text-align:center}
+.footer-tools{margin:18px auto 0;padding-top:14px;border-top:1px solid var(--line);max-width:520px}
 .footer-tools p{margin:0 0 8px;font-size:12px;color:var(--sub)}
 .footer-tools div{display:flex;justify-content:center;gap:10px 24px;flex-wrap:wrap}
 .footer-tools a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;font-size:12px;line-height:1.45;color:var(--acc)}
@@ -107,8 +131,8 @@ dialog::backdrop{background:rgba(5,10,18,.6)}
 #d-close{align-self:center}
 .paper{display:none}
 @media (max-width:560px){
-  h1{font-size:24px}.badge{display:none}.card{padding:16px}
-  .logo img{height:48px;margin:-6px 0}
+  h1{font-size:24px}.card{padding:16px}
+  .head-right{gap:8px}.lang button{padding:5px 10px}
   .pv{gap:16px;flex-wrap:nowrap}.facts{min-width:0}.xl{font-size:28px}
   .preview{position:static;order:-1}
 }

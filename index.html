@@ -10,22 +10,23 @@
 <meta property="og:title" content="PACE BAND">
 <meta property="og:description" content="通過タイム入りのペースバンドを 3Dプリント（3MF）か紙で。">
 <meta property="og:url" content="https://paceband.akirunner.com/">
-<link rel="icon" href="https://runpace.akirunner.com/assets/akirunner-wolf.png">
+<link rel="icon" href="assets/akirunner-symbol.svg">
 <link rel="preload" href="fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <meta name="google-adsense-account" content="ca-pub-2476309358811533">
 </head>
 <body>
 <header class="top">
-  <div class="wrap row">
-    <a href="https://akirunner.com/" class="logo" aria-label="akirunner"><img src="https://runpace.akirunner.com/assets/akirunner-wolf.png" alt="" width="116" height="65"></a>
-    <span class="brand num">PACE BAND</span>
-    <span class="badge" data-i="badge">無料・登録不要</span>
-    <span class="grow"></span>
+  <div class="brand-block">
+    <div class="brand num">PACE<span> BAND</span></div>
+    <small data-i="badge">無料・登録不要</small>
+  </div>
+  <div class="head-right">
     <div class="seg lang" role="group" aria-label="Language">
       <button type="button" data-lang="ja">日本語</button>
       <button type="button" data-lang="en">EN</button>
     </div>
+    <a class="header-maker" href="https://akirunner.com/" target="_blank" rel="noopener" aria-label="akirunner.com"><img src="assets/akirunner-wolf.png" alt="akirunner" width="5760" height="3240" fetchpriority="high"></a>
   </div>
 </header>
 
@@ -123,10 +124,18 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap fgrid">
-    <div>Created by <a href="https://akirunner.com/">akirunner</a><br><span class="num">© PACE BAND v1.0.1</span> ・ <span data-i="scadNote"></span> <a href="https://github.com/openscad/openscad">(source)</a></div>
-    <div><a href="https://makerworld.com/ja/models/3686908-customizable-race-pace-band-marathon-split-times" data-i="makerworld"></a><br><a href="privacy.html" data-i="privacy"></a> ・ <a href="https://akirunner.com/contacts/" data-i="contact"></a></div>
-  </div>
+  <section class="maker-credit" aria-label="akirunner">
+    <img class="maker-avatar" src="assets/akirunner-avatar.webp" alt="akirunner" width="512" height="512" loading="lazy">
+    <div>
+      <img class="maker-symbol" src="assets/akirunner-symbol.svg" alt="akirunner" width="1181" height="614" loading="lazy">
+      <h2>Created by akirunner</h2>
+      <p data-i="madeBy"></p>
+      <a class="maker-home" href="https://akirunner.com/" target="_blank" rel="noopener">akirunner.com <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <p class="source"><span data-i="scadNote"></span>（<a href="https://github.com/openscad/openscad" target="_blank" rel="noopener">source</a>）・<a href="https://makerworld.com/ja/models/3686908-customizable-race-pace-band-marathon-split-times" target="_blank" rel="noopener" data-i="makerworld"></a></p>
+  <span class="num">© <span id="year"></span> PACE BAND</span>
+  <nav class="site-links" aria-label="site"><a href="privacy.html" data-i="privacy"></a><a href="https://akirunner.com/contacts/" target="_blank" rel="noopener" data-i="contact"></a></nav>
   <section class="footer-tools" aria-label="akirunner">
     <p data-i="otherTools"></p>
     <div>
