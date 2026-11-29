@@ -1,5 +1,5 @@
-import { STR } from './lib/i18n.js?v=1.0.3';
-import { compute, validTime, BAND_CHARS } from './lib/race.js?v=1.0.3';
+import { STR } from './lib/i18n.js?v=1.0.4';
+import { compute, validTime, BAND_CHARS } from './lib/race.js?v=1.0.4';
 
 // ---- AdSense: fill in after the site is ready (leave client empty = no ads). ?ads=demo shows placeholders.
 const ADSENSE = { client: 'ca-pub-2476309358811533', slotBottom: '2053897700', slotWait: '5696408052' };
@@ -128,7 +128,7 @@ function fileName(p, r) {
 $('#make').addEventListener('click', () => {
   if (!current) return;
   const { p, r } = current;
-  worker ??= new Worker('worker.js?v=1.0.3', { type: 'module' });
+  worker ??= new Worker('worker.js?v=1.0.4', { type: 'module' });
   const id = ++jobId;
   $('#d-making').hidden = false; $('#d-done').hidden = true; $('#d-err').hidden = true;
   $('#d-bar').style.width = '5%'; $('#d-msg').textContent = t('loading');
@@ -208,11 +208,20 @@ const track = (name, params = {}) => { try { window.gtag?.('event', name, params
 const demoAds = new URLSearchParams(location.search).get('ads') === 'demo';
 let adsLoaded = false;
 const adDone = {};
+// 作成中の枠は、前の広告が空だったとき、または前の読み込みから60秒以上たってから作り直したときだけ読み込み直す
+// （AdSense は操作なしの自動更新を禁止しているので、ユーザーが作ったときだけ・60秒以上あける）
+const AD_RELOAD_MS = 60000;
+function adCanReload(which, el) {
+  if (!adDone[which]) return true;
+  if (which !== 'wait') return false;
+  const ins = el.querySelector('ins.adsbygoogle');
+  return (ins && ins.dataset.adStatus === 'unfilled') || Date.now() - adDone[which] >= AD_RELOAD_MS;
+}
 function showAd(which) {
   const el = $(which === 'wait' ? '#ad-wait' : '#ad-bottom');
   if (demoAds) { el.hidden = false; el.classList.add('demo'); el.querySelector('.adbox').textContent = which === 'wait' ? 'Ad 300×250' : 'Ad'; return; }
   const slot = which === 'wait' ? ADSENSE.slotWait : ADSENSE.slotBottom;
-  if (!ADSENSE.client || !slot || adDone[which]) return;
+  if (!ADSENSE.client || !slot || !adCanReload(which, el)) return;
   if (!adsLoaded && !document.querySelector('script[src*="adsbygoogle.js"]')) {
     const s = document.createElement('script');
     s.async = true; s.crossOrigin = 'anonymous';
@@ -221,7 +230,7 @@ function showAd(which) {
   }
   el.hidden = false;
   el.querySelector('.adbox').innerHTML = `<ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE.client}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
-  try { (window.adsbygoogle = window.adsbygoogle || []).push({}); adDone[which] = true; } catch {}
+  try { (window.adsbygoogle = window.adsbygoogle || []).push({}); adDone[which] = Date.now(); } catch {}
 }
 showAd('bottom');
 
