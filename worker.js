@@ -1,6 +1,6 @@
 // Runs OpenSCAD (WebAssembly) off the main thread and returns a 2-colour 3MF.
 import { createOpenSCAD } from './vendor/openscad.js';
-import { build3mf } from './lib/build3mf.js';
+import { build3mf } from './lib/build3mf.js?v=1.0.2';
 
 let assets = null;
 async function loadAssets() {

@@ -17,3 +17,11 @@
 ```
 python3 -m http.server 8765   # → http://localhost:8765/?ads=demo
 ```
+
+## 更新するとき
+
+`?v=1.0.2` を index.html・app.js・worker.js でまとめて上げる（ブラウザに古い CSS/JS が残らないように）。
+
+```
+grep -rl "?v=1.0.2" index.html app.js worker.js | xargs sed -i "" "s/?v=1.0.2/?v=1.0.3/g"
+```
