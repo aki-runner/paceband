@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PACE BAND｜3Dプリントのペースバンドを作る</title>
+<meta name="description" content="目標タイムかペースを入れるだけ。通過タイム入りのペースバンドを、3Dプリント用の 3MF か紙に印刷する版で作れます。無料・登録不要。">
+<meta name="theme-color" content="#0E1622">
+<link rel="canonical" href="https://paceband.akirunner.com/">
+<meta property="og:title" content="PACE BAND">
+<meta property="og:description" content="通過タイム入りのペースバンドを 3Dプリント（3MF）か紙で。">
+<meta property="og:url" content="https://paceband.akirunner.com/">
+<link rel="icon" href="https://runpace.akirunner.com/assets/akirunner-wolf.png">
+<link rel="preload" href="fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<!-- AdSense: set ADSENSE.client in app.js; the script tag is added from there -->
+</head>
+<body>
+<header class="top">
+  <div class="wrap row">
+    <a href="https://akirunner.com/" class="logo" aria-label="akirunner"><img src="https://runpace.akirunner.com/assets/akirunner-wolf.png" alt="" width="36" height="36"></a>
+    <span class="brand num">PACE BAND</span>
+    <span class="badge" data-i="badge">無料・登録不要</span>
+    <span class="grow"></span>
+    <div class="seg lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ja">日本語</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 data-i="h1">ペースバンドを作る</h1>
+  <p class="lead" data-i="lead"></p>
+
+  <div class="cols">
+    <form class="card form" id="form" autocomplete="off" onsubmit="return false">
+      <div>
+        <div class="lbl" data-i="inputBy"></div>
+        <div class="seg block" role="group">
+          <button type="button" data-by="time" data-i="byTime"></button>
+          <button type="button" data-by="pace" data-i="byPace"></button>
+        </div>
+      </div>
+      <label class="f" id="f-time"><span class="lbl" data-i="goalTime"></span>
+        <input class="num big" name="goal_time" value="3:59:59" inputmode="numeric" data-ph="timeHint"><small class="err" id="e-time"></small></label>
+      <label class="f" id="f-pace" hidden><span class="lbl" data-i="goalPace"></span>
+        <input class="num big" name="goal_pace" value="5:30" inputmode="numeric" data-ph="paceHint"><small class="err" id="e-pace"></small></label>
+      <div>
+        <div class="lbl" data-i="distance"></div>
+        <div class="chips" role="group">
+          <button type="button" data-dist="full" data-i="full"></button>
+          <button type="button" data-dist="half" data-i="half"></button>
+          <button type="button" data-dist="10k" data-i="k10"></button>
+          <button type="button" data-dist="custom" data-i="custom"></button>
+        </div>
+      </div>
+      <label class="f" id="f-custom" hidden><span class="lbl" data-i="customKm"></span>
+        <input class="num" name="custom_km" type="number" min="1" max="100" step="0.1" value="30"></label>
+      <div class="two">
+        <label class="f"><span class="lbl" data-i="every"></span>
+          <select name="split_km"><option>1</option><option>2</option><option>2.5</option><option>3</option><option selected>5</option><option>10</option></select></label>
+        <label class="f"><span class="lbl" data-i="wrist"></span>
+          <span class="unit"><input class="num" name="wrist" type="number" min="130" max="230" step="1" value="170"><span>mm</span></span></label>
+      </div>
+      <div class="two wide1">
+        <label class="f"><span class="lbl" data-i="race"></span><input name="header_text" value="KOBE" maxlength="20"></label>
+        <label class="f"><span class="lbl" data-i="year"></span><input class="num" name="taper_top" value="2026" maxlength="6"></label>
+      </div>
+      <small class="hint" id="race-hint" data-i="raceHint"></small>
+      <div class="colors">
+        <div><div class="lbl" data-i="bandColor"></div><div class="sw" data-target="band_color"></div></div>
+        <div><div class="lbl" data-i="textColor"></div><div class="sw" data-target="text_color"></div></div>
+      </div>
+      <details>
+        <summary data-i="more"></summary>
+        <div class="more">
+          <label class="f"><span class="lbl" data-i="header"></span>
+            <select name="header"><option value="text" data-i="hdrText"></option><option value="goal" data-i="hdrGoal"></option><option value="none" data-i="hdrNone"></option></select></label>
+          <div class="two">
+            <label class="f"><span class="lbl" data-i="halfLabel"></span><input name="half_label" value="H" maxlength="3"></label>
+            <label class="f"><span class="lbl" data-i="finLabel"></span><input name="fin_label" value="G" maxlength="3"></label>
+          </div>
+          <label class="f"><span class="lbl"><span data-i="bandW"></span> <b class="num" id="bw-val">25 mm</b></span>
+            <input name="band_w" type="range" min="18" max="40" step="1" value="25"></label>
+          <label class="check"><input type="checkbox" name="taper_pace" checked> <span data-i="showPace"></span></label>
+          <label class="check"><input type="checkbox" name="show_k"> <span data-i="showK"></span></label>
+        </div>
+      </details>
+    </form>
+
+    <section class="card preview" aria-live="polite">
+      <div class="pv">
+        <div class="bandwrap">
+          <div class="tail" id="pv-tail1"></div>
+          <div class="band num" id="pv-band"></div>
+          <div class="tail" id="pv-tail2"></div>
+        </div>
+        <div class="facts">
+          <div><div class="lbl" data-i="goal"></div><div class="num xl" id="pv-goal"></div></div>
+          <div><div class="lbl" data-i="pace"></div><div class="num l" id="pv-pace"></div></div>
+          <div class="kv"><span data-i="width"></span> <b class="num" id="pv-w"></b> ・ <span data-i="length"></span> <b class="num" id="pv-l"></b></div>
+          <p class="hint" data-i="floorNote"></p>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="make" data-i="make3mf"></button>
+        <button type="button" class="btn ghost" id="print" data-i="print"></button>
+      </div>
+      <p class="err" id="race-err" hidden data-i="raceNotAscii"></p>
+    </section>
+  </div>
+
+  <section class="steps">
+    <div class="card"><b class="num acc">01</b><h3 data-i="step1t"></h3><p data-i="step1"></p></div>
+    <div class="card"><b class="num acc">02</b><h3 data-i="step2t"></h3><p data-i="step2"></p></div>
+    <div class="card"><b class="num acc">03</b><h3 data-i="step3t"></h3><p data-i="step3"></p></div>
+  </section>
+
+  <div class="adslot" id="ad-bottom" hidden><div class="adlabel" data-i="ad"></div><div class="adbox"></div></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div>Created by <a href="https://akirunner.com/">akirunner</a><br><span class="num">© PACE BAND v1.0</span> ・ <span data-i="scadNote"></span> <a href="https://github.com/openscad/openscad">(source)</a></div>
+    <div><span data-i="otherTools"></span><br><a href="https://runpace.akirunner.com/">RUNPACE</a> ・ <a href="https://race-ready.akirunner.com/">RACE READY</a> ・ <a href="https://hakikurabe.com/">ハキクラベ</a></div>
+    <div><a href="https://makerworld.com/ja/models/3686908-customizable-race-pace-band-marathon-split-times" data-i="makerworld"></a><br><a href="privacy.html" data-i="privacy"></a> ・ <a href="https://akirunner.com/contacts/" data-i="contact"></a></div>
+  </div>
+</footer>
+
+<dialog id="dlg">
+  <div class="dlg">
+    <div id="d-making">
+      <h2 data-i="making"></h2>
+      <div class="bar"><i id="d-bar"></i></div>
+      <p class="hint" id="d-msg"></p>
+    </div>
+    <div id="d-done" hidden>
+      <h2 data-i="done"></h2>
+      <div class="file"><b class="num" id="d-name"></b><small data-i="parts"></small></div>
+      <a class="btn primary" id="d-dl" data-i="download"></a>
+      <p class="hint" data-i="slicerNote"></p>
+    </div>
+    <p class="err" id="d-err" hidden></p>
+    <div class="adslot" id="ad-wait" hidden><div class="adlabel" data-i="ad"></div><div class="adbox"></div></div>
+    <button type="button" class="btn ghost small" id="d-close" data-i="close"></button>
+  </div>
+</dialog>
+
+<section id="paper" class="paper" aria-hidden="true"></section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

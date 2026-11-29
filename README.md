@@ -1,0 +1,19 @@
+# PACE BAND (paceband.akirunner.com)
+
+目標タイム／ペースから、通過タイム入りのペースバンドを作るサイト。3Dプリント用の 2色 3MF と、紙に印刷する版（A4・実寸）。
+
+- ビルドなしの静的サイト（Cloudflare Pages：ビルドコマンドなし、出力ディレクトリ `/`）
+- 3MF は `scad/pace_band.scad` をブラウザ内の OpenSCAD（WebAssembly）で動かして作る。`worker.js` で `part=web_body / web_text / web_clip` を別々に書き出し、`lib/build3mf.js` で 2色の 3MF にまとめる（Bambu Studio / Orca 用に文字＝フィラメント2）
+- `scad/pace_band.scad` は MakerWorld 版と同じもの（Web 用の part を3つ足しただけ）。Drive の本体を直したら、ここにもコピーする
+- 言語：`lib/i18n.js`（ja / en）。ブラウザの言語で自動、選んだものは localStorage に保存
+- 広告：`app.js` の `ADSENSE`（client と2つの slot）を入れると出る。空なら出ない。`?ads=demo` で枠の位置だけ見られる
+- 通過タイムの計算は `lib/race.js`（.scad と同じく秒は切り捨て）
+
+## 使っているもの
+- OpenSCAD 2025.07.18（GPL-2.0-or-later）WebAssembly 版：npm `openscad-wasm` 0.0.4。`vendor/openscad.js` は .wasm を別ファイル（`vendor/openscad.wasm`）に分けて、読み込みを1回にしただけの変更。ソース：https://github.com/openscad/openscad
+- fflate（MIT）、Inter・Manrope（SIL OFL）
+
+## ローカルで動かす
+```
+python3 -m http.server 8765   # → http://localhost:8765/?ads=demo
+```
