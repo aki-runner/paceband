@@ -66,7 +66,7 @@ function params() {
     split_km: Number(f.split_km), wrist: Math.min(230, Math.max(130, Math.round(Number(f.wrist) || 170))),
     header: f.header || 'text', header_text: f.header_text.trim(), taper_top: f.taper_top.trim(),
     half_label: f.half_label.trim(), fin_label: f.fin_label.trim(),
-    band_w: Number(f.band_w), taper_pace: !!f.taper_pace, show_k: !!f.show_k,
+    band_w: Number(f.band_w), strap_w: Math.min(Number(f.strap_w), Number(f.band_w)), taper_pace: !!f.taper_pace, show_k: !!f.show_k,
     band_color: S.band_color, text_color: S.text_color,
   };
 }
@@ -81,6 +81,7 @@ function update() {
   $('#f-pace').hidden = p.input_by !== 'pace';
   $('#f-custom').hidden = p.distance !== 'custom';
   $('#bw-val').textContent = p.band_w + ' mm';
+  $('#sw-val').textContent = p.strap_w + ' mm';
 
   const okTime = p.input_by !== 'time' || validTime(p.goal_time, 3);
   const okPace = p.input_by !== 'pace' || validTime(p.goal_pace, 2);
@@ -98,7 +99,7 @@ function update() {
   const band = $('#pv-band');
   band.style.background = p.band_color; band.style.color = p.text_color;
   band.style.width = Math.round(p.band_w * 6) + 'px';
-  $('#pv-tail1').style.background = $('#pv-tail2').style.background = p.band_color;
+  for (const id of ['#pv-tail1', '#pv-tail2']) { const e = $(id); e.style.background = p.band_color; e.style.width = Math.round(p.strap_w * 6) + 'px'; }
   const hdr = p.header === 'goal' ? r.goalTxt : p.header === 'text' ? p.header_text : '';
   band.replaceChildren();
   const add = (cls, txt) => { const d = document.createElement('div'); d.className = cls; d.textContent = txt; band.append(d); return d; };
@@ -113,7 +114,7 @@ function update() {
   if (p.taper_pace) add('c', r.paceTxt);
   $('#pv-goal').textContent = r.goalTxt;
   $('#pv-pace').textContent = r.paceTxt + ' /km';
-  $('#pv-w').textContent = p.band_w + ' mm';
+  $('#pv-w').textContent = `${p.band_w} / ${p.strap_w} mm`;
   $('#pv-l').textContent = r.length + ' mm';
 }
 
