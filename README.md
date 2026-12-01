@@ -30,4 +30,5 @@ grep -rl "?v=1.0.5" index.html app.js worker.js | xargs sed -i "" "s/?v=1.0.5/?v
 
 - AdSense：`ca-pub-2476309358811533`。読み込みタグは index.html / privacy.html の `<head>`、広告枠の番号は app.js の `ADSENSE`
 - GA4：測定 ID `G-NYNHK4NMHD`。タグは index.html / privacy.html の `<head>`
+  - 本番（`paceband.akirunner.com`）で開いたときだけ送る。pages.dev やプレビューでは、専用・「akirunner 全体」（`G-5G31K75RD3`）のどちらにも送らない
 - イベント：`make_3mf`・`3mf_ready`・`download_3mf`・`print_paper`・`lang_switch`（入力した内容は送らない）
